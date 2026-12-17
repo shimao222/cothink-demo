@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#154d40">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CoThink · 创造性思维研究平台</title>
+<style>:root{--ink:#193a32;--green:#154f41;--muted:#586f67;--line:#dde5df;--pale:#eef4ed;--paper:#f7f9f6;--lime:#daee95;font:16px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;line-height:1.45;font-weight:550;transition:background .15s,border-color .15s}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #7ca982;outline-offset:3px}
+.wrap{width:min(1100px,91vw);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.row,.bar,.brand,nav,.btn,.actions,.head,.steps,.meta{display:flex;align-items:center;gap:12px}
+.bar,.head,footer{justify-content:space-between}
+.bar{height:76px}
+.brand{font-size:24px;letter-spacing:-1px;font-weight:710;gap:9px}
+nav{height:100%;gap:34px}
+nav button{height:100%;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px;font-size:15px}
+nav [aria-current=true]{color:var(--green);border-color:var(--green);font-weight:700}
+.about{gap:7px;color:var(--muted);font-size:14px}
+.about span{width:18px;border:1.5px solid;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:16px}
+#app{padding:32px 0 24px;min-height:calc(100svh - 154px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#e7f0e1;border-radius:25px;padding:40px 5%;display:flex;align-items:center;min-height:315px}
+.art{position:absolute;width:47%;height:96%;right:4%;z-index:-1}
+.eyebrow,.small,.meta,.tag,footer,.hint{font-size:13px;color:var(--muted)}
+.eyebrow{font-weight:700;color:var(--green);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:24px;height:2px;background:currentColor}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.25;letter-spacing:-.035em}
+.hero h1{font-size:clamp(38px,4.4vw,57px);margin:16px 0;line-height:1.18}
+h1 em{color:#277962;font-style:normal}
+h2{font-size:21px;line-height:1.45;letter-spacing:-.025em}
+h3{font-size:16px}
+p{color:var(--muted);overflow-wrap:anywhere}
+.hero p{max-width:31em;margin-top:8px}
+.meta{gap:8px;flex-wrap:wrap;font-weight:500;margin-top:19px}
+.meta i{height:1px;width:20px;background:#8cac92}
+.intro-line{align-items:baseline;margin:28px 0 15px}
+.choices,.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.choice,.panel,dialog{background:#fff;border:1px solid var(--line);border-radius:18px}
+.choice{text-align:left;padding:21px 22px;display:grid;gap:12px;position:relative}
+.choice[aria-pressed=true]{background:#f1f6ed;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.choice:hover,.btn.secondary:hover,.light:hover{border-color:var(--green);background:var(--pale)}
+.choice strong{font-size:18px}
+.choice .desc{font-size:14px;color:var(--muted);font-weight:400}
+.radio{margin-left:auto;width:18px;height:18px;box-shadow:inset 0 0 0 1.5px #c7d5cc;border-radius:50%;background:white}
+[aria-pressed=true] .radio{box-shadow:inset 0 0 0 5px var(--green)}
+.symbol{background:#dcecd8;display:grid;place-items:center;border-radius:12px;height:40px;width:40px;color:#205b48}
+.symbol svg{width:23px;height:23px}
+.choice:nth-child(2) .symbol{color:#315c77;background:#e4eef3}
+.choice:last-child .symbol{color:#865323;background:#f8ead5}
+.btn{background:var(--green);color:white;padding:12px 22px;border-radius:11px;min-height:46px;justify-content:center;font-size:15px}
+.btn:not(.secondary):hover{background:#103b31}
+.btn.secondary{color:var(--green);border:1px solid #cddad2;background:white}
+.actions{justify-content:flex-end;flex-wrap:wrap;margin-top:23px}
+.actions .hint{margin-right:auto}
+.arrow{font-size:20px;line-height:1}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:12px}
+footer b{letter-spacing:.04em}
+.panel{padding:24px;min-width:0}
+.panel p{margin-top:8px;font-size:15px}
+.panel h2{font-size:19px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split+.panel,.panel+.panel:not(.split .panel),.stack>*+*{margin-top:18px}
+.head{flex-wrap:wrap}
+.heading{margin:12px 0 25px}
+.heading h1{margin:10px 0}
+.tag,.light{background:var(--pale);border-radius:8px;padding:5px 10px;color:var(--green);display:inline-block;font-size:13px}
+.light:hover{background:#dcebdc}
+.notice{padding:14px 18px;border-radius:13px;background:#eaf1e6;margin:20px 0;line-height:1.75;font-size:14px}
+.steps{margin:0 0 20px;padding:0;list-style:none;gap:5px;font-size:14px}
+.steps li{flex:1;display:flex;align-items:center;gap:7px;border-bottom:3px solid var(--line);padding:8px 0;color:var(--muted)}
+.steps .done{border-color:#96b9a3}
+.steps .now{border-color:var(--green);color:var(--green);font-weight:700}
+.timer{font:600 28px/1.2 ui-monospace,monospace;background:var(--lime);padding:10px 16px;border-radius:12px;white-space:nowrap}
+.timer.low{background:#f9e3cd;color:#8d431e}
+.narrow{max-width:795px;margin:auto}
+textarea,input{border-radius:10px;border:1px solid #cfddd5;display:block;width:100%;padding:12px 14px;min-width:0;background:#fcfdfb;font-size:16px}
+textarea{resize:vertical;line-height:1.65}
+input{height:46px}
+.card{margin-top:18px}
+.card .head{margin-bottom:7px;font-size:14px}
+.card .row{gap:6px}
+.card button{font-size:13px;padding:4px 6px;color:var(--muted)}
+.card button:not(:disabled):hover{background:var(--pale)}
+.add{margin-top:14px;padding:10px;width:100%;border:1px dashed #adc6b6;border-radius:10px;font-size:14px;color:var(--green)}
+.add:hover{background:#f4f8f2}
+.log{max-height:325px;overflow:auto;display:flex;flex-direction:column;gap:13px;padding:12px 6px 12px 0;margin:8px 0}
+.entry{max-width:90%;align-self:flex-start;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.entry.mine{align-self:flex-end}
+.entry div{background:#f3f5f1;padding:10px 13px;border-radius:12px;border-top-left-radius:2px}
+.entry.mine div{background:#e4f0df;border-radius:12px;border-top-right-radius:2px}
+.entry small{display:block;margin-bottom:3px;color:var(--muted)}
+.entry.mine small{text-align:right}
+.log details{border:1px solid var(--line);border-radius:12px;display:block;padding:10px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+.line{border-top:1px solid var(--line);margin-top:14px;padding:14px 0 0}
+.line p,.preserve{white-space:pre-wrap;overflow-wrap:anywhere}
+.line .small{font-variant-numeric:tabular-nums}
+.prompt{display:grid;grid-template-columns:1fr auto;gap:9px}
+.prompt .btn{padding:9px 15px}
+.subtle{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px}
+.stats div{padding:18px 22px;background:#e5efdf;border-radius:15px}
+.stats b{font-size:25px;display:block}
+.stats div:first-child{background:var(--green);color:white}
+.stats div:first-child small{color:#daee95}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px;margin-top:16px}
+td,th{border-top:1px solid var(--line);padding:15px 8px}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td:last-child,th:last-child{text-align:right}
+dialog{width:min(600px,92vw);max-height:85svh;color:var(--ink);padding:26px;margin:auto;box-shadow:0 16px 70px #0a2d2633}
+dialog::backdrop{background:#0b302b66}
+dialog .head{margin-bottom:14px}
+dialog p{margin-top:12px;font-size:15px}
+dialog .close{font-size:23px;width:32px}
+@media(max-width:850px){
+.hero{min-height:280px}.art{right:0;width:43%}.hero p{max-width:50vw}.choice{padding:15px}.choice .row{gap:7px}.choice strong{font-size:16px}.choice .desc{font-size:13px}.symbol{width:32px;height:32px}.choices,.split{gap:10px}.stats{gap:8px}.stats div{padding:14px}.hide-small{display:none}
+}
+@media(max-width:700px){
+.bar{height:auto;display:grid;grid-template-columns:1fr auto;gap:2px;padding-top:13px}.brand{font-size:21px}.brand svg{width:30px}nav{grid-row:2;grid-column:1/-1;height:46px;gap:22px}.about{font-size:13px}#app{padding:18px 0}.hero{min-height:0;padding:23px 19px}.hero h1{font-size:clamp(28px,7vw,38px);margin:14px 0}.hero p{max-width:none;font-size:14px}.art{width:45%;height:auto;top:20px;right:-4%}.hero .meta{font-size:12px;gap:6px;margin-top:12px}.meta i{width:10px}.hero .eyebrow{font-size:11px}.choices,.split{grid-template-columns:1fr}.choice{gap:0;padding:12px 15px}.choice .desc{padding-left:39px}.intro-line{margin:18px 0 12px;gap:4px}.intro-line .small{font-size:12px}.intro-line h2{font-size:18px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.actions .hint{grid-column:1/-1}.btn{padding:12px 8px;font-size:14px}.panel{padding:17px}.steps{font-size:12px;gap:3px}.steps li{display:block;text-align:center}.steps li span{display:none}.heading{margin-top:4px;margin-bottom:16px}.heading h1{font-size:24px}.timer{font-size:22px;padding:9px 11px}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:21px}.panel .small{font-size:12px}td,th{padding:11px 3px;font-size:13px}td .light{font-size:12px;padding:6px}.phone-hide{display:none}footer{flex-wrap:wrap;gap:3px!important}dialog{padding:18px}.log{max-height:260px}.prompt .btn{padding:8px 11px}
+}
+@media(max-width:390px){.art{width:42%;top:36px;right:-3%}.hero .meta i{display:none}.hero .meta{gap:8px}.hero .eyebrow:before{width:13px}.hero h1{font-size:26px}.timer{font-size:18px}.heading h1{font-size:22px}}
+@media(max-width:700px){.art{height:117px;width:43%;top:19px;right:0}.meta{column-gap:9px}.hero .meta i{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="brand" data-act="home" aria-label="CoThink 首页"><svg viewBox="0 0 44 44" width="35" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#154d40"/><path d="M8 21A13 13 0 0 1 21 8v13H8ZM23 8a13 13 0 0 1 13 13H23ZM8 23a13 13 0 0 1 13 13H8" fill="#e1f292"/><circle cx="29.5" cy="29.5" r="6.5" fill="#f6f7eb"/></svg>CoThink</button>
+<nav><button data-act="home">实验体验</button><button data-act="lab">研究者视角</button></nav>
+<button class="about row" data-act="help"><span>?</span>演示说明</button>
+</div></header>
+<main class="wrap" id="app"><noscript>请在浏览器中开启 JavaScript 以体验互动演示。</noscript></main>
+<footer class="wrap row"><b>CoThink &nbsp; / &nbsp; V2.1</b><span>独立演示 · 仅用模拟数据 · 请勿输入个人信息</span></footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<template id="art">
+<svg class="art" viewBox="0 0 490 330" role="img" aria-label="一把撑开的绿色雨伞，周围环绕着雨滴和星光">
+<defs>
+<pattern id="dot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#1a6759" opacity=".45"/></pattern>
+<pattern id="line" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V7" stroke="#215f50" stroke-width="2" opacity=".45"/></pattern>
+<clipPath id="pool"><ellipse cx="269" cy="294" rx="144" ry="17"/></clipPath>
+<path id="star" d="M0-24 Q2-2 24 0 Q2 2 0 24 Q-2 2-24 0 Q-2-2 0-24"/>
+</defs>
+<circle cx="300" cy="157" r="143" fill="#d5e985"/><circle cx="156" cy="209" r="80" fill="url(#dot)"/>
+<circle cx="359" cy="153" r="102" fill="url(#line)"/>
+<g fill="none" stroke="#539681" opacity=".62">
+<ellipse cx="269" cy="294" rx="137" ry="15"/><ellipse cx="269" cy="294" rx="89" ry="9"/>
+</g>
+<g transform="rotate(19 269 153)">
+<path d="M269 37V252C269 294 218 293 218 256" stroke="#133f35" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M269 42V219" stroke="#f9f6dd" stroke-width="4"/>
+<path d="M89 166Q111 58 269 49Q427 58 449 166Z" fill="#103f35"/>
+<path d="M89 166Q136 41 269 49Q176 66 155 166Q125 145 89 166" fill="#287664"/>
+<path d="M155 166Q173 61 269 49Q225 66 234 166Q195 137 155 166" fill="#f9f6dd"/>
+<path d="M234 166Q224 72 269 49Q307 70 315 166Q277 134 234 166" fill="#1d6456"/>
+<path d="M315 166Q308 71 269 49Q359 60 393 166Q353 138 315 166" fill="#e9f3ce"/>
+<path d="M393 166Q364 68 269 49Q395 43 449 166Q418 145 393 166" fill="#559c7a"/>
+<path d="M89 166Q121 145 155 166Q195 137 234 166Q277 134 315 166Q353 138 393 166Q420 145 449 166" stroke="#113f34" stroke-width="2" fill="none"/>
+<g stroke="#133f35" stroke-width="3" stroke-linecap="round"><path d="M89 165v5m66-5v5m79-5v5m81-5v5m78-5v5m56-5v5"/></g>
+</g>
+<use href="#star" x="113" y="62" fill="#175447"/><use href="#star" transform="translate(396 78) scale(.68)" fill="#fffef1"/><use href="#star" transform="translate(342 240) scale(.88)" fill="#165344"/>
+<path d="M61 169l-12 23m143-159-9 17m258 175-10 19M364 37l-8 15M77 220l-8 14" stroke="#498875" stroke-width="4" stroke-linecap="round"/>
+<g fill="#e59957"><circle cx="79" cy="107" r="7"/><circle cx="415" cy="267" r="6"/><circle cx="451" cy="105" r="4"/></g>
+</svg></template>
+<script>'use strict'
+const $=selector=>document.querySelector(selector)
+const app=$('#app'), modal=$('#modal')
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const icon=d=>`<span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`
+const kinds=['AI 交流','搜索引擎','朋友联机']
+const details=['与模拟 AI 对话，拓展想法','检索本地资料，寻找新线索','与模拟同伴讨论，再独立修订']
+const icons=['<path d="M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6m-3 12v5m-2.5-2.5h5"/>','<circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/>','<path d="M15 12a6 6 0 1 0-11 1l-1 4 4-1q4 1 7-2M16 8a6.5 6.5 0 0 1 5 10l1 4-4-1a6.5 6.5 0 0 1-9-5"/>']
+const phases=['独立思考','指定探索','独立修订','完成']
+const sample=[
+[0,'把打开的伞倒放，练习投球。','伞面上的颜色能当作不同的得分区吗？','把倒放的伞分成八个颜色区，用软球投中指定颜色，再按区块上的图案接龙讲故事。','可以借助伞骨分区，每个区域安排一种任务。'],
+[1,'给小舞台做背景。','伞面 材料 透光','用半透明伞面当皮影舞台，转动伞柄切换不同场景，伞骨变成画面之间的分隔线。','查阅《光影与材料》。'],
+[2,'倒挂起来展示照片。','如果让每根伞骨对应一个月份呢？','做成会转动的班级记忆伞，按月份悬挂照片，转到哪一面就讲那个月的故事。','还可以把每个季节的照片分成不同颜色。'],
+[2,'用伞面区分季节。','还可以把每个季节的照片分成不同颜色。','把伞面分成春夏秋冬四组，请同学们把代表各季节的叶片拓印夹在对应区域。','如果让每根伞骨对应一个月份呢？']
+]
+const articles=[
+['光影与材料','光 影 材料 布 色 防水 透明 透光 摄影','伞布的透光性和颜色会影响光与影。改变伞面与光源的距离，试着观察投影边缘的清晰度和面积。'],
+['曲面与容器','空间 形状 曲面 容器 游戏 投球 水 收纳','撑开的伞有凸面和凹面。翻转朝向，原本让雨水滑落的曲面就能聚拢轻小的物体。'],
+['可折叠的骨架','结构 伞骨 折叠 支撑 连接 展览 悬挂','伞骨从中心向外辐射，展开时形成分区，收拢时占用的空间变小。这种开合结构也常用于临时展架。'],
+['把物品放进新场景','用途 创意 教室 课堂 舞台 户外 互动 故事','把同一件物品带进操场、教室和舞台。分别考虑需要完成什么动作，例如划分区域、展示作品或演出。'],
+['重复与组合','多把 组合 装饰 图案 艺术 布置','将几把伞按不同高度和方向排列，可以构成连续的图案，也可以划出空间边界。']
+]
+const storage='cothink-demo-1'
+let run=null,kind=0,page='home',volatile=false
+try{const data=JSON.parse(sessionStorage.getItem(storage));if(data&&[0,1,2].includes(data.kind)&&Number.isFinite(data.start)&&['draft','notes','final','messages'].every(k=>Array.isArray(data[k]))){run=data;kind=data.kind;page='play'}}catch{}
+const save=()=>{try{if(run)sessionStorage.setItem(storage,JSON.stringify(run));else sessionStorage.removeItem(storage);volatile=false}catch{volatile=true}if($('#save'))$('#save').textContent=volatile?'仅当前页面保留':'已暂存到本标签页'}
+const btn=(act,txt,style='btn',id='')=>`<button class="${style}" data-act="${act}" data-id="${id}">${txt}</button>`
+const arrow='<span class="arrow" aria-hidden="true">→</span>'
+const stepBar=()=>`<ol class="steps">${phases.map((t,i)=>`<li class="${run.phase===i?'now':run.phase>i?'done':''}"><span>0${i+1}</span>${t}</li>`).join('')}</ol>`
+function pop(title,inside){
+ modal.innerHTML=`<div class="head"><h2 id="modal-title">${title}</h2><button class="close" data-act="close" aria-label="关闭">×</button></div>${inside}`
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function help(){
+ pop('关于这次演示',`<p>CoThink 用同一道开放题，观察人在接触不同信息来源前后如何修改创意。</p>
+ <p><b>实验流程</b><br>先独立思考 60 秒，再指定探索 90 秒，最后独立修订 60 秒。各阶段到时锁定。双人组需等双方都完成初稿后才能开始交流。</p>
+ <p><b>演示与正式研究</b><br>这里可以切换示例身份。正式实验中，研究者预先分组，每人只有一种探索条件。此页用浏览器计时，AI、资料检索、同伴和研究记录均为模拟。正式版由服务端统一计时。</p>
+ <p><b>数据范围</b><br>免登录，填写内容只暂存在当前标签页，不提交给研究者。请勿输入真实个人资料。要清除本次体验，请在实验页选择「重置体验」。</p>`)
+}
+function home(){
+ if(run)return play()
+ return `<section class="hero"><div>
+ <div class="eyebrow">创造性思维研究平台</div>
+ <h1>一把雨伞，<br><em>还能做什么？</em></h1>
+ <p>除了遮雨和遮阳，试着想出尽可能多的新用途。</p>
+ <div class="meta">独立思考 60 秒<i></i>指定探索 90 秒<i></i>独立修订 60 秒</div>
+ </div>${$('#art').innerHTML}</section>
+ <div class="head intro-line"><h2>选择演示身份</h2><span class="small">正式实验由研究者预先分组</span></div>
+ <div class="choices">${kinds.map((n,i)=>`<button class="choice" data-act="pick" data-id="${i}" aria-pressed="${i===kind}"><span class="row">${icon(icons[i])}<strong>${n}</strong><span class="radio"></span></span><span class="desc">${details[i]}</span></button>`).join('')}</div>
+ <div class="actions"><span class="hint" id="length">体验用时约 3 分 30 秒${kind===2?'，另加模拟等待 5 秒':''}，开始后自动计时。</span>${btn('lab','查看示例记录','btn secondary')}${btn('start','开始体验 '+arrow)}</div>`
+}
+function lab(){
+ return `<div class="head heading"><div><div class="eyebrow">研究者视角 · 模拟批次 01</div><h1>雨伞的其他用途</h1>
+ <p>对照同一人的初稿、探索过程和独立终稿。</p></div>${btn('csv','下载示例 CSV','btn secondary')}</div>
+ <div class="stats">${[['参与者','4 人'],['探索条件','3 种'],['固定配对','1 对'],['独立终稿','4 份']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
+ <section class="panel"><div class="head"><h2>参与记录</h2><span class="tag">固定示例 · 不含访客输入</span></div>
+ <table><thead><tr><th>匿名编号</th><th>探索条件</th><th class="hide-small">配对号</th><th class="phone-hide">阶段状态</th><th>作品</th></tr></thead>
+ <tbody>${sample.map(([k],i)=>`<tr><td>DEMO-0${i+1}</td><td>${kinds[k]}</td><td class="hide-small">${k===2?'P01':'—'}</td><td class="phone-hide">已封存</td><td>${btn('record','查看记录','light',i)}</td></tr>`).join('')}</tbody></table></section>
+ <div class="notice"><b>双人探索，独立创作。</b> 03 和 04 共享第二阶段的对话。初稿、个人灵感和终稿始终分开保存。示例只展示过程，不作自动评分。</div>
+ <div class="actions">${btn('home',run?'返回我的体验':'体验参与者流程 '+arrow)}</div>`
+}
+function record(i){
+ const [k,first,q,last,a]=sample[i]
+ const middle=k===1?`检索「${q}」<br>${a}`:`${k===2&&i===3?'同伴 · '+a+'<br>本人 · '+q:'本人 · '+q+'<br>'+(k===0?'模拟 AI':'同伴')+' · '+a}`
+ pop(`DEMO-0${i+1} · ${kinds[k]}`,`<span class="tag">模拟记录 · 已封存</span>
+ ${[['独立思考','01:00',first],['指定探索',i===2?'02:35':'02:30',middle],['独立修订',i===2?'03:35':'03:30',last]].map(([t,time,txt],n)=>`<div class="line"><div class="head"><h3>0${n+1}　${t}</h3><span class="small">结束于 ${time}</span></div><p>${txt}</p>${i===2&&n===0?'<p class="small">等待同伴 5 秒后同步进入探索。</p>':''}</div>`).join('')}
+ <div class="actions">${btn('record','下一份记录 '+arrow,'btn secondary',(i+1)%4)}</div>`)
+}
+function csv(){
+ const table=[['匿名编号','探索条件','配对号','初稿','输入','模拟反馈','终稿'],...sample.map(([k,d,q,f,a],i)=>['DEMO-0'+(i+1),kinds[k],k===2?'P01':'',d,q,a,f])]
+ const url=URL.createObjectURL(new Blob(['\ufeff'+table.map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const link=document.createElement('a');link.download='CoThink-demo.csv';link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+
+const list=items=>items.some(s=>s.trim())?items.map((s,i)=>s.trim()?`<div class="line"><b class="small">创意 ${i+1}</b><p>${safe(s)}</p></div>`:'').join(''):'<p>这一阶段未填写内容。</p>'
+const log=()=>run.messages.length?run.messages.map(({mine,text,hits})=>{
+ const who=mine?'我':kind===0?'模拟 AI':kind===1?'模拟资料库':'模拟同伴'
+ return `<div class="entry ${mine?'mine':''}"><small>${who}</small><div>${safe(text)}</div></div>`+(hits||[]).map(n=>`<details><summary>${articles[n][0]}</summary><p>${articles[n][2]}</p></details>`).join('')
+}).join(''):'<p>暂无交流或检索记录。</p>'
+function tool(readonly=false){
+ const suggest=['怎样用伞设计一个游戏？','雨伞 材料','我想把雨伞当作展架，你呢？'][kind]
+ return `<section class="panel"><div class="head"><h2>${kinds[kind]}</h2><span class="tag">${readonly?'只读回顾':'模拟互动'}</span></div>
+ ${readonly?'':`<p>${['只有主动发送的文字会出现在对话里。','从五份示例资料中检索，点标题展开。','只有此处发送的文字进入模拟对话。'][kind]}</p>`}
+ <div class="log" role="log" id="log">${log()}</div>
+ ${readonly?'':`<button class="light" data-act="suggest">试试「${suggest}」</button>
+ <form id="talk" class="prompt line"><input aria-label="探索输入" placeholder="${kind===1?'输入关键词':'写下你的想法或问题'}" maxlength="500" required pattern=".*\\S.*"><button class="btn">${kind===1?'搜索':'发送'}</button></form>`}</section>`
+}
+function send(text){
+ if(!text||run.phase!==1||run.wait)return
+ run.messages.push({mine:true,text})
+ const turn=run.messages.filter(m=>m.mine).length-1
+ if(kind===1){
+  const score=([t,k,b])=>[...new Set(text.replace(/\s/g,''))].reduce((n,c)=>n+Number((t+k+b).includes(c)),0)
+  const hits=articles.map((a,i)=>[i,score(a)]).sort((a,b)=>b[1]-a[1]).filter(s=>s[1]).slice(0,3).map(s=>s[0])
+  run.messages.push({text:hits.length?`找到 ${hits.length} 份相关资料`:'没有找到匹配资料。可以试试「折叠」「光影」或「组合」。',hits})
+ }else{
+  const ideas=['可以把伞面看成一组扇形画布，每一格画一个场景。转动伞柄，就能切换故事背景。','试着把打开的伞倒过来，让凹面接住轻小的物品。','考虑一下收拢和打开之间的变化。能不能让一件展品在展开雨伞的一刻出现？']
+  const friend=['我想把照片挂在伞骨上，做一个可以收起来的小展览。你会怎么分区？','我喜欢按季节分类，也许每转过一格就能看到一个月的照片。','如果倒过来试试呢？还能把不同颜色的小球分到各个格子里。']
+  const answer=/游戏|玩|投球/.test(text)?'可以把倒放的伞当作软球靶，按伞骨分区。每种颜色对应一条游戏任务。':/材料|光影|摄影/.test(text)?'半透明的伞面可以用作皮影舞台。移动纸偶，观察影子在弧面上的变化。':ideas[turn%ideas.length]
+  run.messages.push({text:kind===0?answer:friend[turn%friend.length]})
+ }
+ run.input='';save()
+ $('#log').innerHTML=log();$('#log').scrollTop=$('#log').scrollHeight
+ $('#talk input').value='';$('#talk input').focus()
+}
+function editor(){
+ const n=run.phase,key=['draft','notes','final'][n],items=run[key],label=n===1?'灵感':'创意'
+ return `<section class="panel"><div class="head"><h2>${['我的初始创意','个人灵感','我的最终创意'][n]}</h2><span class="small" id="save">${volatile?'仅当前页面保留':'已暂存到本标签页'}</span></div>
+ <p>${['每条创意单独填写。可以添加、删除或调整顺序。','仅自己可见，不会出现在对话或检索中。','参考上方记录，独立写出最终作品。'][n]}</p>
+ ${items.map((v,i)=>`<div class="card"><div class="head"><b>${label} ${i+1}</b><div class="row">
+ ${i>0?btn('up','上移','',i):''}${i<items.length-1?btn('down','下移','',i):''}${btn('remove','删除','',i)}
+ </div></div><textarea rows="2" maxlength="2000" aria-label="${label} ${i+1}" data-slot="${i}" placeholder="在此写下${label}…">${safe(v)}</textarea></div>`).join('')}
+ ${btn('add','＋ 添加'+label,'add')}
+ ${n===2?'<div class="head line"><small>倒计时结束后自动封存</small><button class="btn" disabled>最终提交</button></div>':''}</section>`
+}
+function play(){
+ const n=run.phase
+ const heading=`<div class="head heading"><div><div class="eyebrow">${kinds[kind]} · 模拟体验</div><h1>雨伞的其他用途</h1></div>${n<3?'<span class="timer" id="timer"></span>':'<span class="tag">体验已结束</span>'}</div>`
+ let body=''
+ if(run.wait)body='<section class="panel"><h2>正在等待模拟同伴</h2><p>初稿已锁定。模拟同伴完成后将自动开房，等待不占用探索时间。</p></section>'
+ else if(n===0)body=editor()
+ else if(n===1)body=`<div class="split">${tool()}${editor()}</div>`
+ else if(n===2)body=`<div class="split"><section class="panel"><div class="head"><h2>初始创意</h2><span class="tag">只读回顾</span></div>${list(run.draft)}</section>${tool(true)}</div>${editor()}`
+ else body=`<div class="notice"><b>模拟封存完成。</b> 已锁定 ${run.final.filter(v=>v.trim()).length} 条终稿。记录仅保留在此标签页，未提交到服务器。</div><div class="split"><section class="panel"><h2>初稿</h2>${list(run.draft)}</section><section class="panel"><h2>独立终稿</h2>${list(run.final)}</section></div><details class="line"><summary>回顾探索记录与个人灵感</summary><div class="split">${tool(true)}<section class="panel"><h2>个人灵感</h2>${list(run.notes)}</section></div></details>`
+ return `<div class="${n===0?'narrow':''}">${stepBar()}${heading}${body}
+ <div class="head line"><span class="small">${n===3?'本次体验已结束。':'计时不会因切换页面而暂停。'}</span>${btn('reset','重置体验','subtle')}</div></div>`
+}
+function render(top=true){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.act===(page==='lab'?'lab':'home'))))
+ app.innerHTML=page==='lab'?lab():home()
+ if($('#talk input'))$('#talk input').value=run.input
+ if($('#talk'))$('#log').scrollTop=$('#log').scrollHeight
+ if(top)window.scrollTo(0,0)
+}
+function tick(){
+ if(!run)return false
+ const elapsed=(Date.now()-run.start)/1000,gap=kind===2?5:0
+ const phase=elapsed<60?0:elapsed<150+gap?1:elapsed<210+gap?2:3
+ const wait=phase===1&&elapsed<60+gap
+ const changed=phase!==run.phase||wait!==run.wait
+ if(changed){
+  run.phase=phase;run.wait=wait;run.input='';save()
+  if(page!=='lab'){if(modal.open)modal.close();render()}
+ }
+ const timer=$('#timer')
+ if(timer){
+  const left=Math.ceil((wait?60+gap:[60,150+gap,210+gap][phase])-elapsed)
+  timer.textContent=[Math.floor(left/60),left%60].map(v=>String(v).padStart(2,'0')).join(':')
+  timer.classList.toggle('low',left<=10)
+ }
+ return changed
+}
+
+document.addEventListener('input',e=>{
+ if(!run||tick()||run.phase===3||run.wait)return
+ const el=e.target
+ if(el.matches('#talk input'))run.input=el.value
+ if(el.matches('textarea'))run[['draft','notes','final'][run.phase]][Number(el.dataset.slot)]=el.value
+ save()
+})
+document.addEventListener('submit',e=>{
+ e.preventDefault()
+ if(!tick()&&e.target.id==='talk')send($('#talk input').value.trim())
+})
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-act]')
+ if(!button||tick())return
+ const {act,id}=button.dataset,i=Number(id)
+ if(act==='help')return help()
+ if(act==='close')return modal.close()
+ if(act==='csv')return csv()
+ if(act==='record')return record(i)
+ if(act==='suggest'){
+  const input=$('#talk input')
+  input.value=button.textContent.slice(3,-1);run.input=input.value;save();return input.focus()
+ }
+ if(act==='pick'){
+  kind=i
+  document.querySelectorAll('.choice').forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+  $('#length').textContent='体验用时约 3 分 30 秒'+(kind===2?'，另加模拟等待 5 秒':'')+'，开始后自动计时。'
+  return
+ }
+ if(act==='start'){
+  run={kind,start:Date.now(),phase:0,wait:false,draft:[''],notes:[''],final:[''],messages:[],input:''};save();page='play'
+ }else if(act==='reset'){
+  return pop('重置本次体验？',`<p>将清除本标签页的全部试写内容和倒计时，返回演示身份选择页。此操作无法撤销。</p><div class="actions">${btn('close','取消','btn secondary')}${btn('clear','确认重置')}</div>`)
+ }else if(act==='clear'){
+  modal.close();run=null;save();page='home'
+ }else if(act==='home'||act==='lab')page=act
+ else if(run&&run.phase<3&&!run.wait){
+  const items=run[['draft','notes','final'][run.phase]]
+  let focus=i
+  if(act==='remove')return pop('删除这条记录？',`<p class="preserve">${safe(items[i])||'空白记录'}</p><div class="actions">${btn('close','取消','btn secondary')}${btn('delete','确认删除','btn',i)}</div>`)
+  if(act==='delete'){modal.close();items.splice(i,1);if(!items.length)items.push('');focus=Math.min(i,items.length-1)}
+  if(act==='add'){items.push('');focus=items.length-1}
+  if(act==='up'||act==='down'){focus=i+(act==='up'?-1:1);[items[i],items[focus]]=[items[focus],items[i]]}
+  save();render(false);tick();$(`textarea[data-slot="${focus}"]`)?.focus();return
+ }
+ render();tick()
+})
+if(location.hash==='#records')page='lab'
+window.addEventListener('hashchange',()=>{page=location.hash==='#records'?'lab':'home';render();tick()})
+render();tick()
+setInterval(tick,250)
+document.addEventListener('visibilitychange',tick)
+window.addEventListener('pageshow',tick)
+</script>
+</body></html>
